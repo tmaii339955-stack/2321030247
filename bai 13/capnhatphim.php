@@ -58,6 +58,17 @@
             <input name="nam" value="<?php echo $phim['nam'] ?>" type="text">
         </div>
         <div>
+            <p>Thể loại</p>
+            <select name="theLoai" id="">
+                 <?php
+                    $sqlTheLoai = "select * from the_loai";
+                    $ketQuaTheLoai = mysqli_query($conn, $sqlTheLoai);
+                    while($row = mysqli_fetch_assoc($ketQuaTheLoai)){     
+                ?>
+                    <option value="<?php echo $row['id'] ?>"><?php echo $row['ten_the_loai'] ?></option>
+                <?php } ?>
+            </select>
+        <div>
             <p>Giới thiệu</p>
             <input name="gioiThieu" value="<?php echo $phim['gioi_thieu'] ?>" type="text">
         </div>

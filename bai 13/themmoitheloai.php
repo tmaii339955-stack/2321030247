@@ -28,7 +28,15 @@
     <form action="index.php?trang=themmoitheloai" method="POST">
         <div>
             <p>Tên thể loại</p>
-            <input name="tenTheLoai" type="text">
+            <select name="theLoai" id="">
+                <?php
+                    $sqlTheLoai = "select * from the_loai";
+                    $ketQuaTheLoai = mysqli_query($conn, $sqlTheLoai);
+                    while($row = mysqli_fetch_assoc($ketQuaTheLoai)){     
+                ?>
+                    <option value="<?php echo $row['id'] ?>"><?php echo $row['ten_the_loai'] ?></option>
+                <?php } ?>
+            </select>
         </div>
         <div>
            <button>Thêm</button>
