@@ -1,30 +1,33 @@
 <?php
     $id = $_GET['id'];
     $sqlPhim = "select * from phim where id = $id";
-    echo $sqlPhim;
+    // echo $sqlPhim;
     $ketQua = mysqli_query($conn, $sqlPhim);
     $phim = mysqli_fetch_assoc($ketQua);
     if(isset($_POST['tenPhim']) && 
-        isset($_POST['thoiluong']) &&
+        isset($_POST['thoiLuong']) &&
         isset($_POST['nam'])&&
-        isset($_POST['gioiThieu'])){
+        isset($_POST['gioiThieu'])&&
+        isset($_POST['trailer'])){
             $tenPhim = $_POST['tenPhim'];
             $thoiLuong = $_POST['thoiLuong'];
             $nam = $_POST['nam'];
             $gioiThieu = $_POST['gioiThieu'];
+            $trailer = $_POST['trailer'];
             if(!empty($tenPhim) &&
             !empty($thoiLuong) &&
             !empty($nam) &&
-            !empty($gioiThieu)){
+            !empty($gioiThieu) &&
+            !empty($trailer)){
                 $sql = "UPDATE `phim`
-                SET`ten_phim`='$tenPhim',`thoi_luong`='$thoiLuong',`nam`='$nam',`gioi_thieu`='$gioiThieu' 
+                SET`ten_phim`='$tenPhim',`thoi_luong`='$thoiLuong',`nam`='$nam',`gioi_thieu`='$gioiThieu',`trailer`='$trailer' 
                 WHERE `id`='$id'";
 
                 if(mysqli_query($conn, $sql)){
                     header("location: index.php?trang=phim");
                 }
                 else{
-                    echo "thêm không thành công!";
+                    echo "cập nhật không thành công!";
                 }
             }else{
                 echo "Vui lòng nhập đầy đủ thông tin!";
@@ -58,19 +61,12 @@
             <input name="nam" value="<?php echo $phim['nam'] ?>" type="text">
         </div>
         <div>
-            <p>Thể loại</p>
-            <select name="theLoai" id="">
-                 <?php
-                    $sqlTheLoai = "select * from the_loai";
-                    $ketQuaTheLoai = mysqli_query($conn, $sqlTheLoai);
-                    while($row = mysqli_fetch_assoc($ketQuaTheLoai)){     
-                ?>
-                    <option value="<?php echo $row['id'] ?>"><?php echo $row['ten_the_loai'] ?></option>
-                <?php } ?>
-            </select>
-        <div>
             <p>Giới thiệu</p>
             <input name="gioiThieu" value="<?php echo $phim['gioi_thieu'] ?>" type="text">
+        </div>
+        <div>
+            <p>Trailer</p>
+            <input name="trailer" value="<?php echo $phim['trailer'] ?>" type="text">
         </div>
         <div>
            <button>Cập nhật</button>

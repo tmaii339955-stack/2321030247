@@ -60,8 +60,9 @@
             <td><?php echo $row['ten_the_loai'] ?></td>
             <td><?php echo $row['trailer'] ?></td>
             <td><img src="<?php echo $row['poster'] ?>" alt=""></td>
+            <!-- <td><img src="upload/notfound.jpg" alt=""></td> -->
             <td>
-                <a href="index.php?trang=capnhattaikhoan&id=<?php echo $row['id'] ?>">Cập nhật</a>
+                <a href="index.php?trang=capnhatphim&id=<?php echo $row['id'] ?>">Cập nhật</a>
                 <a class="xoa" href="index.php?trang=xoaphim&id=<?php echo $row['id'] ?>">Xóa</a>
             </td>
         </tr>
